@@ -1,0 +1,30 @@
+from dotenv import load_dotenv
+import os
+from google import genai
+from colorama import Fore, Style,init
+import os
+init()
+load_dotenv()
+client=genai.Client(api_key=os.getenv("GENAI_API_KEY"))
+print("gemini AI Chatbot")
+print("Type 'exit' to quit the chatbot.")
+
+history=[]
+while True:
+    user_input=input(Fore.GREEN+"User: "+Style.RESET_ALL)
+    if user_input.lower()=="exit" or user_input.lower()=="quit":
+        print(" THANK U BYE,✌️ ")
+        break
+    try:
+        history.append({"role":"user","content":user_input})
+
+        prompt="\n".join([f"{item['role']}: {item['content']}" for item in history])
+
+        res=client.models.generate_content(model="gemini-2.5-flash",contents=prompt)
+
+        print(Fore.BLUE+"Gemini AI: "+Style.RESET_ALL+res.text+Style.RESET_ALL)
+
+        history.append({"role":"assistant","content":res.text})
+
+    except Exception as e:
+        print(Fore.RED+"Error: "+str(e)+Style.RESET_ALL)
